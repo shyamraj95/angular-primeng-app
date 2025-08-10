@@ -1,0 +1,151 @@
+/**
+ * Main Application Header
+ * 
+ * Sticky header with navigation controls and user menu.
+ * Uses CSS custom properties for theming integration.
+ */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 2rem;
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  // Left side of header with app title and navigation
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .app-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+  }
+
+  // Right side of header with user controls
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    // Circular icon buttons in header
+    .header-btn {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+      border-radius: 50% !important;
+      
+      &:hover {
+        background: var(--surface-hover) !important;
+      }
+    }
+
+    // User profile menu area
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+
+      &:hover {
+        background: var(--surface-hover);
+      }
+
+      .user-name {
+        font-weight: 500;
+        color: var(--text-color);
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+/**
+ * Main Content Area
+ * 
+ * Scrollable content area with responsive padding.
+ * Integrates with sidebar layout system.
+ */
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background: var(--surface-ground);
+  min-height: calc(100vh - var(--header-height));
+
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--surface-section);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--surface-border);
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--text-color-secondary);
+    }
+  }
+}
+
+/**
+ * Tablet Responsive Breakpoint
+ * Adjusts header and content for tablet devices
+ */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 0 1rem;
+
+    .header-left {
+      .app-title {
+        font-size: 1.25rem;
+      }
+    }
+
+    .header-right {
+      .user-name {
+        display: none;
+      }
+    }
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+}
+
+/**
+ * Mobile Responsive Breakpoint
+ * Optimizes layout for mobile devices
+ */
+@media (max-width: 480px) {
+  .app-header {
+    height: 60px;
+
+    .header-left {
+      .app-title {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  .app-main {
+    padding: 0.5rem;
+    min-height: calc(100vh - 60px);
+  }
+}

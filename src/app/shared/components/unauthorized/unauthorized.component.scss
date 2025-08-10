@@ -1,0 +1,38 @@
+.unauthorized-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--surface-ground);
+}
+
+.unauthorized-content {
+  text-align: center;
+  max-width: 400px;
+
+  .error-icon {
+    font-size: 4rem;
+    color: var(--text-color-secondary);
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  p {
+    margin: 0 0 2rem 0;
+    color: var(--text-color-secondary);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+  }
+}

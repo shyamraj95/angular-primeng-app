@@ -1,0 +1,289 @@
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8B5CF6 100%);
+  padding: 2rem;
+}
+
+.login-card {
+  background: var(--surface-card);
+  border-radius: calc(var(--border-radius) * 2);
+  box-shadow: var(--shadow-3);
+  padding: 3rem;
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.4s ease-out;
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+    border-radius: var(--border-radius);
+  }
+
+  h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-color-secondary);
+    font-size: 1rem;
+  }
+}
+
+.login-form {
+  margin-bottom: 2rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 0.875rem;
+  }
+
+  // Ensure all input fields have consistent styling
+  input[pInputText],
+  ::ng-deep .p-password {
+    width: 100%;
+  }
+
+  // Style regular input fields (email field)
+  input[pInputText] {
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: var(--surface-ground);
+    color: var(--text-color);
+    transition: all var(--transition-fast);
+    box-sizing: border-box;
+    min-height: 3rem; // Consistent height
+    line-height: 1.5;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2);
+    }
+    
+    &::placeholder {
+      color: var(--text-color-secondary);
+      opacity: 0.7;
+    }
+  }
+
+  // Style PrimeNG password component with perfect alignment
+  ::ng-deep .p-password {
+    position: relative;
+    display: block;
+    width: 100%;
+    
+    // Main password input field
+    .p-password-input {
+      width: 100%;
+      padding: 0.875rem 3rem 0.875rem 1rem; // Extra right padding for toggle button
+      font-size: 1rem;
+      border: 1px solid var(--surface-border);
+      border-radius: var(--border-radius);
+      background: var(--surface-ground);
+      color: var(--text-color);
+      transition: all var(--transition-fast);
+      box-sizing: border-box;
+      height: auto;
+      min-height: 3rem; // Match email input height
+      line-height: 1.5;
+      position: relative;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2);
+      }
+      
+      &::placeholder {
+        color: var(--text-color-secondary);
+        opacity: 0.7;
+      }
+    }
+    
+    // Toggle visibility button positioning - try multiple selectors for PrimeNG 20
+    .p-password-toggle-mask,
+    .p-password-toggle,
+    button[type="button"] {
+      position: absolute !important;
+      right: 0.75rem !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      background: transparent !important;
+      border: none !important;
+      color: var(--text-color-secondary) !important;
+      cursor: pointer !important;
+      padding: 0.25rem !important;
+      border-radius: 50% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 100 !important;
+      transition: all var(--transition-fast) !important;
+      width: 2rem !important;
+      height: 2rem !important;
+      margin: 0 !important;
+      
+      &:hover {
+        color: var(--text-color) !important;
+        background: rgba(0, 0, 0, 0.05) !important;
+      }
+      
+      &:focus {
+        outline: 2px solid rgba(var(--primary-color-rgb), 0.3) !important;
+        outline-offset: 1px !important;
+      }
+      
+      .pi,
+      i {
+        font-size: 1rem !important;
+        line-height: 1 !important;
+      }
+    }
+    
+    // Ensure container is properly positioned
+    .p-password-wrapper,
+    .p-input-wrapper {
+      position: relative !important;
+      width: 100% !important;
+    }
+    
+    // Remove any unwanted panels or feedback
+    .p-password-panel {
+      display: none !important;
+    }
+    
+    .p-password-meter {
+      display: none !important;
+    }
+  }
+  
+  // Ensure consistent height between email and password inputs
+  input[pInputText],
+  ::ng-deep .p-password .p-password-input {
+    min-height: 3rem;
+    height: auto;
+  }
+}
+
+.form-actions {
+  margin-top: 2rem;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  margin-bottom: 1.5rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--border-radius);
+  color: #ef4444;
+  font-size: 0.875rem;
+
+  i {
+    font-size: 1rem;
+  }
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 2rem 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--surface-border);
+  }
+
+  span {
+    background: var(--surface-card);
+    padding: 0 1rem;
+    color: var(--text-color-secondary);
+    font-size: 0.875rem;
+  }
+}
+
+.oauth-actions {
+  margin-bottom: 2rem;
+}
+
+.login-footer {
+  text-align: center;
+  
+  p {
+    margin: 0.5rem 0;
+    font-size: 0.875rem;
+    color: var(--text-color-secondary);
+  }
+
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 1rem;
+  }
+
+  .login-card {
+    padding: 2rem 1.5rem;
+    max-width: 100%;
+  }
+
+  .login-header {
+    h1 {
+      font-size: 1.75rem;
+    }
+    
+    .logo {
+      width: 48px;
+      height: 48px;
+    }
+  }
+}

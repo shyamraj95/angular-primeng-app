@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm cache clean:*)",
+      "Bash(npm view:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(rm:*)",
+      "Bash(ng build:*)",
+      "Bash(npm ls:*)",
+      "Bash(node:*)",
+      "Bash(timeout:*)",
+      "Bash(grep:*)",
+      "Bash(chmod:*)",
+      "Bash(./scripts/clear-cache.sh:*)",
+      "Bash(npm start)",
+      "Bash(npm run build:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx ng build:*)",
+      "Bash(npx depcheck:*)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,52 @@
+<div class="app-layout">
+  <app-sidebar></app-sidebar>
+  
+  <div class="main-content" 
+       [class.sidebar-collapsed]="sidebarCollapsed()"
+       [class.sidebar-expanded]="!sidebarCollapsed()">
+    
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">Dashboard</h1>
+      </div>
+      
+      <div class="header-right">
+        <button 
+          pButton 
+          type="button"
+          class="p-button-text p-button-plain header-btn"
+          icon="pi pi-cog"
+          [pTooltip]="'Settings'"
+          (click)="openSettings()">
+        </button>
+        
+        <div class="user-menu" *ngIf="user()">
+          <p-avatar 
+            [image]="user()?.avatar"
+            [label]="user()?.name?.charAt(0)"
+            size="normal"
+            shape="circle">
+          </p-avatar>
+          <span class="user-name">{{ user()?.name }}</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <app-settings-panel-minimal></app-settings-panel-minimal>
+
+  <!-- Global Loading Overlay -->
+  @if (loading()) {
+    <div class="loading-overlay">
+      <p-progressSpinner 
+        strokeWidth="3"
+        fill="transparent"
+        animationDuration="1s">
+      </p-progressSpinner>
+    </div>
+  }
+</div>

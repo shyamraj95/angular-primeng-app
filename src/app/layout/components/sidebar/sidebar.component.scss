@@ -1,0 +1,379 @@
+/**
+ * Sidebar Host Element
+ * 
+ * Host component styling with responsive width transitions.
+ * Uses CSS custom properties for theming integration.
+ */
+:host {
+  display: block;
+  height: 100vh;
+  width: var(--sidebar-width);
+  transition: width 0.3s ease;
+}
+
+/**
+ * Main Sidebar Container
+ * 
+ * Flexbox layout with collapsible states and theme integration.
+ * Supports responsive behavior and animation controls.
+ */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface-card);
+  border-right: 1px solid var(--surface-border);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  width: 100%;
+
+  // Collapsed state styling - hides text labels and centers icons
+  &.collapsed {
+    .logo-container {
+      justify-content: center;
+      
+      .app-name {
+        display: none;
+      }
+    }
+
+    .user-profile {
+      .user-info {
+        display: none;
+      }
+    }
+
+    .menu-label,
+    .menu-badge,
+    .submenu-icon {
+      display: none;
+    }
+
+    .menu-link,
+    .menu-item-content {
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .submenu {
+      display: none !important;
+    }
+  }
+}
+
+/**
+ * Sidebar Header Section
+ * 
+ * Contains app logo/title and collapse toggle button.
+ */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid var(--surface-border);
+  min-height: 80px;
+
+  // App logo and title container
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+    }
+
+    .app-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+  }
+
+  // Sidebar toggle button styling
+  .toggle-btn {
+    width: 2rem !important;
+    height: 2rem !important;
+    border-radius: 50% !important;
+    
+    &:hover {
+      background: var(--surface-hover) !important;
+    }
+  }
+}
+
+/**
+ * Scrollable Content Area
+ * 
+ * Contains navigation menu and user profile.
+ */
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--surface-border);
+    border-radius: 2px;
+  }
+}
+
+/**
+ * User Profile Section
+ * 
+ * Displays user avatar and information when sidebar is expanded.
+ */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid var(--surface-border);
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+
+    .user-name {
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: 0.875rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-email {
+      color: var(--text-color-secondary);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+/**
+ * Navigation Menu Container
+ */
+.sidebar-nav {
+  padding: 1rem 0;
+}
+
+/**
+ * Menu Items List
+ * 
+ * Contains all navigation menu items with support for:
+ * - Regular menu items
+ * - Submenu items
+ * - Menu separators
+ * - Active states
+ * - Badges and icons
+ */
+.menu-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  // Visual separator between menu sections
+  .menu-separator {
+    height: 1px;
+    background: var(--surface-border);
+    margin: 0.75rem 1rem;
+  }
+
+  .menu-item {
+    margin-bottom: 0.25rem;
+
+    // Menu items with submenu children
+    &.has-submenu {
+      .menu-item-wrapper {
+        .menu-item-content {
+          display: flex;
+          align-items: center;
+          padding: 0.875rem 1rem;
+          color: var(--text-color);
+          cursor: pointer;
+          border-radius: 0;
+          transition: all 0.2s;
+
+          &:hover {
+            background: var(--surface-hover);
+          }
+
+          .submenu-icon {
+            margin-left: auto;
+            transition: transform 0.2s;
+          }
+        }
+
+        &:hover .submenu-icon {
+          transform: rotate(180deg);
+        }
+      }
+
+      // Submenu container with nested items
+      .submenu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        background: var(--surface-ground);
+
+        .submenu-item {
+          .submenu-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            color: var(--text-color-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+
+            &:hover {
+              background: var(--surface-hover);
+              color: var(--text-color);
+            }
+
+            &.active {
+              background: rgba(var(--primary-color-rgb), 0.1);
+              color: var(--primary-color);
+              border-right: 2px solid var(--primary-color);
+            }
+
+            .submenu-icon {
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+    }
+
+    // Main menu link styling with hover and active states
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      color: var(--text-color);
+      text-decoration: none;
+      border-radius: 0;
+      transition: all 0.2s;
+      position: relative;
+
+      &:hover {
+        background: var(--surface-hover);
+      }
+
+      &.active {
+        background: rgba(var(--primary-color-rgb), 0.1);
+        color: var(--primary-color);
+        border-right: 3px solid var(--primary-color);
+
+        .menu-icon {
+          color: var(--primary-color);
+        }
+      }
+
+      .menu-icon {
+        font-size: 1.125rem;
+        width: 1.125rem;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      .menu-label {
+        flex: 1;
+        font-weight: 500;
+        font-size: 0.875rem;
+      }
+
+      .menu-badge {
+        background: var(--primary-color);
+        color: white;
+        font-size: 0.625rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        min-width: 1.25rem;
+        text-align: center;
+      }
+    }
+  }
+}
+
+/**
+ * Sidebar Footer
+ * 
+ * Contains logout button and other footer actions.
+ */
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--surface-border);
+
+  .logout-btn {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem !important;
+    color: var(--text-color-secondary) !important;
+
+    &:hover {
+      background: var(--surface-hover) !important;
+      color: var(--text-color) !important;
+    }
+  }
+}
+
+/**
+ * Mobile Responsive Behavior
+ * 
+ * On mobile devices, sidebar becomes a slide-out overlay.
+ */
+@media (max-width: 768px) {
+  :host {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    &.mobile-visible {
+      transform: translateX(0);
+    }
+  }
+
+  .sidebar {
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/**
+ * Animation Disable Class
+ * 
+ * Removes all transitions when animations are disabled for accessibility.
+ */
+.no-animations {
+  .sidebar,
+  .menu-link,
+  .menu-item-content,
+  .submenu-icon {
+    transition: none !important;
+  }
+}

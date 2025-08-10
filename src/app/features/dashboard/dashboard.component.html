@@ -1,0 +1,67 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back! Here's what's happening with your application.</p>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card card">
+        <div class="stat-content">
+          <div class="stat-info">
+            <h3>{{ stat.value }}</h3>
+            <p>{{ stat.label }}</p>
+          </div>
+          <div class="stat-icon" [style.background-color]="stat.color">
+            <i [class]="stat.icon"></i>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="content-grid">
+    <div class="chart-section card">
+      <div class="card-header">
+        <h2>Analytics Overview</h2>
+        <button pButton type="button" icon="pi pi-ellipsis-v" class="p-button-text p-button-plain"></button>
+      </div>
+      <div class="chart-placeholder">
+        <i class="pi pi-chart-bar"></i>
+        <p>Chart visualization will be displayed here</p>
+        <small>Connect your analytics provider to see real-time data</small>
+      </div>
+    </div>
+
+    <div class="activity-section card">
+      <div class="card-header">
+        <h2>Recent Activity</h2>
+        <button pButton type="button" label="View All" class="p-button-text"></button>
+      </div>
+      <div class="activity-list">
+        @for (activity of recentActivity; track activity.action) {
+          <div class="activity-item">
+            <div class="activity-avatar">
+              <i class="pi pi-user"></i>
+            </div>
+            <div class="activity-content">
+              <p class="activity-action">{{ activity.action }}</p>
+              <p class="activity-user">{{ activity.user }}</p>
+              <span class="activity-time">{{ activity.time }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <button pButton type="button" icon="pi pi-plus" label="Add User" class="p-button-outlined action-btn"></button>
+      <button pButton type="button" icon="pi pi-file" label="Generate Report" class="p-button-outlined action-btn"></button>
+      <button pButton type="button" icon="pi pi-cog" label="Settings" class="p-button-outlined action-btn"></button>
+      <button pButton type="button" icon="pi pi-question-circle" label="Help" class="p-button-outlined action-btn"></button>
+    </div>
+  </div>
+</div>

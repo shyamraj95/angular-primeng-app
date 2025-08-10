@@ -1,0 +1,514 @@
+/**
+ * Global Styles - Angular 20 + PrimeNG 20 Application
+ * 
+ * This file contains global styles for the entire application.
+ * PrimeNG 20 uses CSS-in-JS styling via @primeuix/styled package,
+ * so we only import PrimeIcons and define our custom CSS variables.
+ */
+@import 'primeicons/primeicons.css';
+
+/**
+ * PrimeNG 20 Styling Architecture:
+ * - Components are styled via @primeuix/styled (CSS-in-JS)
+ * - No manual theme CSS imports needed
+ * - Custom styling via CSS variables and utility classes
+ * - Follows PrimeNG design token system
+ */
+
+/**
+ * CSS Custom Properties (Design Tokens)
+ * Following PrimeNG design system conventions
+ * These variables can be dynamically updated by the ThemeService
+ */
+:root {
+  /* Primary Colors */
+  --primary-color: #3B82F6;
+  --primary-color-rgb: 59, 130, 246;
+  --primary-color-text: #ffffff;
+  
+  /* Surface Colors */
+  --surface-ground: #ffffff;
+  --surface-section: #f8f9fa;
+  --surface-card: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-border: #dee2e6;
+  --surface-hover: #f8f9fa;
+  
+  /* Text Colors */
+  --text-color: #495057;
+  --text-color-secondary: #6c757d;
+  --text-color-disabled: #9ca3af;
+  
+  /* Layout */
+  --sidebar-width: 280px;
+  --header-height: 70px;
+  --border-radius: 6px;
+  --font-size: 14px;
+  --density: 1rem;
+  
+  /* Shadows */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-2: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-3: 0 10px 15px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/**
+ * Dark Theme Override Variables
+ * Applied when ThemeService sets dark mode
+ * Follows PrimeNG dark theme color palette
+ */
+body.theme-dark {
+  --surface-ground: #121212;
+  --surface-section: #1e1e1e;
+  --surface-card: #1e1e1e;
+  --surface-overlay: #1e1e1e;
+  --surface-border: #3f3f46;
+  --surface-hover: #374151;
+  
+  --text-color: #ffffff;
+  --text-color-secondary: #a1a1aa;
+  --text-color-disabled: #6b7280;
+}
+
+/**
+ * Density Control Classes
+ * Provides compact, comfortable, and spacious layout options
+ * Controlled via ThemeService settings
+ */
+body.density-compact {
+  --density: 0.5rem;
+  --font-size: 13px;
+}
+
+body.density-spacious {
+  --density: 1.5rem;
+  --font-size: 15px;
+}
+
+/**
+ * Accessibility: Animation Control
+ * Respects user's motion preferences
+ * Can be toggled via accessibility settings
+ */
+body.no-animations * {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+/**
+ * CSS Reset and Base Styles
+ * Following modern CSS best practices
+ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--surface-ground);
+  transition: color var(--transition-normal), background-color var(--transition-normal);
+}
+
+/**
+ * Main Application Layout Structure
+ * Flexbox-based responsive layout with sidebar integration
+ */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  
+  .main-content {
+    flex: 1;
+    overflow: hidden;
+    transition: margin-left var(--transition-normal);
+    
+    &.sidebar-collapsed {
+      margin-left: 60px;
+    }
+    
+    &.sidebar-expanded {
+      margin-left: 280px;
+    }
+  }
+}
+
+/**
+ * Utility Classes Library
+ * Atomic CSS classes for rapid development
+ * Following Tailwind/PrimeNG utility naming conventions
+ */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.gap-1 {
+  gap: 0.25rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.p-1 {
+  padding: 0.25rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.m-1 {
+  margin: 0.25rem;
+}
+
+.m-2 {
+  margin: 0.5rem;
+}
+
+.m-3 {
+  margin: 0.75rem;
+}
+
+.m-4 {
+  margin: 1rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-bold {
+  font-weight: 600;
+}
+
+.font-semibold {
+  font-weight: 500;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+}
+
+/**
+ * Custom Card Component
+ * Extends PrimeNG card styling with consistent theming
+ */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-1);
+  padding: var(--density);
+  transition: all var(--transition-fast);
+  
+  &:hover {
+    box-shadow: var(--shadow-2);
+  }
+}
+
+/**
+ * PrimeNG Button Component Customizations
+ * Extends default PrimeNG button styling
+ */
+.p-button {
+  border-radius: var(--border-radius);
+  transition: all var(--transition-fast);
+  
+  &.p-button-rounded {
+    border-radius: 50px;
+  }
+}
+
+/**
+ * PrimeNG Form Controls Customizations
+ * Consistent styling across all input components
+ */
+.p-inputtext,
+.p-dropdown,
+.p-multiselect {
+  border-radius: var(--border-radius);
+  border: 1px solid var(--surface-border);
+  transition: all var(--transition-fast);
+  
+  &:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2);
+  }
+}
+
+/**
+ * Enhanced PrimeNG Password Component Styling
+ * Ensures consistent alignment and proper toggle button positioning
+ */
+.p-password {
+  width: 100%;
+  position: relative !important;
+  
+  .p-password-input {
+    width: 100%;
+    padding-right: 3rem !important; // Space for toggle button
+    position: relative !important;
+  }
+  
+  // Target all possible toggle button selectors for PrimeNG 20
+  .p-password-toggle-mask,
+  .p-password-toggle,
+  button[type="button"],
+  .p-button {
+    position: absolute !important;
+    right: 0.75rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 1000 !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-color-secondary) !important;
+    cursor: pointer !important;
+    padding: 0.25rem !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+    
+    &:hover {
+      color: var(--text-color) !important;
+      background: rgba(0, 0, 0, 0.05) !important;
+    }
+    
+    .pi,
+    i {
+      font-size: 1rem !important;
+      line-height: 1 !important;
+    }
+  }
+  
+  // Ensure wrapper containers don't interfere
+  .p-password-wrapper,
+  .p-input-wrapper {
+    position: relative !important;
+    width: 100% !important;
+  }
+  
+  // Hide password strength meter and panel globally
+  .p-password-panel,
+  .p-password-meter {
+    display: none !important;
+  }
+}
+
+/**
+ * Form Field Container Styling
+ * Consistent spacing and alignment for all form fields
+ */
+.form-field {
+  margin-bottom: 1.5rem;
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 0.875rem;
+  }
+  
+  // Ensure all input types have consistent height
+  input,
+  .p-inputtext,
+  .p-password .p-password-input {
+    min-height: 3rem;
+    box-sizing: border-box;
+  }
+}
+
+/**
+ * PrimeNG Panel Components Customizations
+ * Consistent border radius and styling
+ */
+.p-panel,
+.p-card,
+.p-dialog {
+  border-radius: var(--border-radius);
+  border: 1px solid var(--surface-border);
+  
+  .p-panel-header,
+  .p-card-header,
+  .p-dialog-header {
+    border-bottom: 1px solid var(--surface-border);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+  }
+}
+
+/**
+ * Global Loading Overlay
+ * Used by LoadingService for application-wide loading states
+ */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  
+  .p-progress-spinner {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/**
+ * Responsive Design Breakpoints
+ * Mobile-first approach with tablet and desktop overrides
+ */
+@media (max-width: 768px) {
+  .app-layout {
+    .main-content {
+      margin-left: 0 !important;
+    }
+  }
+  
+  .sidebar-collapsed .main-content,
+  .sidebar-expanded .main-content {
+    margin-left: 0 !important;
+  }
+}
+
+/**
+ * Custom Scrollbar Styling
+ * Consistent with application theme
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-section);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 4px;
+  
+  &:hover {
+    background: var(--text-color-secondary);
+  }
+}
+
+/**
+ * Accessibility: Screen Reader Only Content
+ * Visually hidden but accessible to screen readers
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
+ * Accessibility: Focus Management
+ * WCAG compliant focus indicators
+ */
+*:focus {
+  outline: 2px solid rgba(var(--primary-color-rgb), 0.5);
+  outline-offset: 2px;
+}
+
+button:focus,
+.p-button:focus {
+  outline: 2px solid rgba(var(--primary-color-rgb), 0.5);
+}
+
+/**
+ * Print Media Styles
+ * Optimized layout for printing
+ */
+@media print {
+  .sidebar,
+  .p-sidebar,
+  .settings-panel,
+  button,
+  .p-button {
+    display: none !important;
+  }
+  
+  .main-content {
+    margin-left: 0 !important;
+  }
+}

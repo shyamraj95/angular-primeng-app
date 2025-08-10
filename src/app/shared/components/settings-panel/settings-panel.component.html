@@ -1,0 +1,156 @@
+<p-drawer 
+  [(visible)]="visible" 
+  position="right" 
+  [modal]="true"
+  styleClass="settings-panel-sidebar">
+  
+  <ng-template pTemplate="header">
+    <div class="settings-header">
+      <h3>Customization</h3>
+      <p>Personalize your interface</p>
+    </div>
+  </ng-template>
+
+  <div class="settings-content">
+    <!-- Theme Mode -->
+    <div class="setting-group">
+      <label class="setting-label">Theme</label>
+      <p-selectButton 
+        [options]="themeOptions" 
+        [(ngModel)]="localSettings().mode"
+        (ngModelChange)="updateLocalSetting('mode', $event); applyLive()"
+        optionLabel="label" 
+        optionValue="value">
+      </p-selectButton>
+    </div>
+
+    <!-- Primary Color -->
+    <div class="setting-group">
+      <label class="setting-label">Primary Color</label>
+      <div class="color-presets">
+        @for (color of presetColors; track color) {
+          <button 
+            type="button"
+            class="color-preset"
+            [class.active]="localSettings().primaryColor === color"
+            [style.background-color]="color"
+            (click)="selectPresetColor(color)">
+          </button>
+        }
+      </div>
+      <p-colorPicker 
+        [(ngModel)]="localSettings().primaryColor"
+        (ngModelChange)="updateLocalSetting('primaryColor', $event); applyLive()"
+        [inline]="false"
+        format="hex">
+      </p-colorPicker>
+    </div>
+
+    <!-- Density -->
+    <div class="setting-group">
+      <label class="setting-label">Density</label>
+      <p-select 
+        [options]="densityOptions"
+        [(ngModel)]="localSettings().density"
+        (ngModelChange)="updateLocalSetting('density', $event); applyLive()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select density"
+        styleClass="w-full">
+      </p-select>
+    </div>
+
+    <!-- Layout -->
+    <div class="setting-group">
+      <label class="setting-label">Layout</label>
+      <p-selectButton 
+        [options]="layoutOptions" 
+        [(ngModel)]="localSettings().layout"
+        (ngModelChange)="updateLocalSetting('layout', $event); applyLive()"
+        optionLabel="label" 
+        optionValue="value">
+      </p-selectButton>
+    </div>
+
+    <!-- Font Size -->
+    <div class="setting-group">
+      <label class="setting-label">Font Size</label>
+      <p-selectButton 
+        [options]="fontSizeOptions" 
+        [(ngModel)]="localSettings().fontSize"
+        (ngModelChange)="updateLocalSetting('fontSize', $event); applyLive()"
+        optionLabel="label" 
+        optionValue="value">
+      </p-selectButton>
+    </div>
+
+    <!-- Border Radius -->
+    <div class="setting-group">
+      <label class="setting-label">Border Radius: {{ localSettings().borderRadius }}px</label>
+      <p-slider 
+        [(ngModel)]="localSettings().borderRadius"
+        (ngModelChange)="updateLocalSetting('borderRadius', $event); applyLive()"
+        [min]="0"
+        [max]="20"
+        [step]="1">
+      </p-slider>
+    </div>
+
+    <!-- Sidebar Options -->
+    <div class="setting-group">
+      <label class="setting-label">Sidebar</label>
+      <div class="setting-toggle">
+        <label for="sidebarCollapsed">Collapsed by default</label>
+        <p-checkbox 
+          id="sidebarCollapsed"
+          [(ngModel)]="localSettings().sidebarCollapsed"
+          (ngModelChange)="updateLocalSetting('sidebarCollapsed', $event); applyLive()"
+          [binary]="true">
+        </p-checkbox>
+      </div>
+    </div>
+
+    <!-- Animations -->
+    <div class="setting-group">
+      <div class="setting-toggle">
+        <label for="animations">Enable animations</label>
+        <p-checkbox 
+          id="animations"
+          [(ngModel)]="localSettings().animations"
+          (ngModelChange)="updateLocalSetting('animations', $event); applyLive()"
+          [binary]="true">
+        </p-checkbox>
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="settings-footer">
+      <button 
+        pButton 
+        type="button"
+        label="Reset"
+        class="p-button-text"
+        icon="pi pi-refresh"
+        (click)="reset()">
+      </button>
+      <div class="action-buttons">
+        <button 
+          pButton 
+          type="button"
+          label="Cancel"
+          class="p-button-outlined"
+          (click)="hide()">
+        </button>
+        <button 
+          pButton 
+          type="button"
+          label="Save"
+          [loading]="saving()"
+          icon="pi pi-check"
+          (click)="save()">
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</p-drawer>

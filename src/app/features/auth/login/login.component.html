@@ -1,0 +1,90 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="/assets/logo.svg" alt="Logo" class="logo" />
+      <h1>Welcome Back</h1>
+      <p>Sign in to your account</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form" aria-label="Login form">
+      @if (error()) {
+        <div class="error-message" role="alert" aria-live="polite">
+          <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+          {{ error() }}
+        </div>
+      }
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input
+          pInputText
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Enter your email"
+          [ngModel]="credentials().email"
+          (ngModelChange)="updateCredentials('email', $event)"
+          required
+          autocomplete="email"
+          aria-describedby="email-help"
+          class="w-full" />
+        <div id="email-help" class="sr-only">Enter your email address to sign in</div>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <p-password
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          [ngModel]="credentials().password"
+          (ngModelChange)="updateCredentials('password', $event)"
+          [toggleMask]="true"
+          [feedback]="false"
+          [weakLabel]="''"
+          [mediumLabel]="''"
+          [strongLabel]="''"
+          autocomplete="current-password"
+          inputStyleClass="password-input"
+          styleClass="password-field w-full"
+          ariaDescribedBy="password-help">
+        </p-password>
+        <div id="password-help" class="sr-only">Enter your password to sign in</div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          pButton
+          type="submit"
+          label="Sign In"
+          icon="pi pi-sign-in"
+          [loading]="loading()"
+          [disabled]="!credentials().email || !credentials().password"
+          [attr.aria-label]="loading() ? 'Signing in, please wait' : 'Sign in to your account'"
+          class="w-full">
+        </button>
+      </div>
+    </form>
+
+    <div class="divider">
+      <span>or</span>
+    </div>
+
+    <div class="oauth-actions">
+      <button
+        pButton
+        type="button"
+        label="Sign in with OAuth"
+        icon="pi pi-key"
+        aria-label="Sign in using OAuth authentication"
+        class="p-button-outlined w-full"
+        (click)="loginWithOAuth()">
+      </button>
+    </div>
+
+    <div class="login-footer">
+      <p>Don't have an account? <a href="/register">Sign up</a></p>
+      <p><a href="/forgot-password">Forgot your password?</a></p>
+    </div>
+  </div>
+</div>
